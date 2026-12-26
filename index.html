@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FE Models Academy — A Home for Models</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808;          /* Deep Black */
+      --surface: #121212;     /* Soft Black */
+      --text: #ffffff;        /* Pure White */
+      --muted: #c2beb6;       /* Warm Light Gray */
+      --gold: #d4af37;        /* Classic Gold */
+      --gold-soft: #e5c96f;   /* Hover Gold */
+      --border: rgba(212, 175, 55, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 0.75rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+    }
+
+    .logo-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .logo-text span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.85rem;
+      border: 1px solid var(--gold);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #080808;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
+      color: #080808;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #080808;
+    }
+
+    .btn-white {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-white:hover {
+      background: var(--text);
+      color: #080808;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 6% 4rem;
+      size: 10%;
+      background:
+        linear-gradient(to bottom, rgba(8, 8, 8, 0.72), rgba(8, 8, 8, 0.96)),
+        url('https://www.buildhq.xyz/images/group-portrait.jpg') center/cover no-repeat;
+    }
+
+    .hero-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-motto {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-location {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 6%;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 1.02rem;
+    }
+
+    /* Mission & Vision Cards */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .mv-card {
+      padding: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .mv-card h3 {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .mv-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Programs / Services */
+    .program-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.75rem 2.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .program-block.featured {
+      background: linear-gradient(145deg, #16130b, #0e0e0e);
+      border-color: var(--gold);
+    }
+
+    .program-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .program-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .program-top h3 {
+      font-size: 2.35rem;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .program-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 0.25rem;
+    }
+
+    .program-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+      margin-top: 0.65rem;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .package-card {
+      background: rgba(8, 8, 8, 0.7);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .package-card:hover {
+      border-color: var(--gold);
+    }
+
+    .package-card.highlight {
+      border-color: var(--gold);
+    }
+
+    .package-duration {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .package-card h4 {
+      font-size: 1.65rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .package-price {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .installment-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: var(--text);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .package-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .package-list li {
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .package-list li::before {
+      content: "•";
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Curriculum */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .curriculum-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2.25rem 2rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .curriculum-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .module-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .curriculum-card h3 {
+      font-size: 1.85rem;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+
+    .gold-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .gold-list li {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .gold-list li::before {
+      content: "•";
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* Benefits & Bonus */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .benefit-box {
+      padding: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .benefit-box.bonus {
+      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #16130b, #0e0e0e);
+    }
+
+    .benefit-box h3 {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .benefit-box.bonus h3 {
+      color: var(--gold);
+    }
+
+    /* FE MODELS Roster (5 Graduates + Expandable Sub-Gallery) */
+    .fe-roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .fe-model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .fe-model-card:hover,
+    .fe-model-card.is-open {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .fe-model-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      display: block;
+    }
+
+    .fe-model-photo {
+      aspect-ratio: 3 / 4;
+      background: #0d0d0d;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .fe-model-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%);
+      transition: transform 0.45s ease, filter 0.35s ease;
+    }
+
+    .fe-model-card:hover .fe-model-photo img {
+      transform: scale(1.04);
+      filter: grayscale(0%);
+    }
+
+    .fe-model-info {
+      padding: 1.25rem;
+    }
+
+    .fe-model-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .fe-model-info h3 {
+      font-size: 1.65rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .fe-model-info p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .fe-expand-btn {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fe-expand-btn:hover,
+    .fe-model-card.is-open .fe-expand-btn {
+      background: var(--gold);
+      color: #080808;
+      font-weight: 600;
+    }
+
+    .fe-subgallery-panel {
+      display: none;
+      background: linear-gradient(145deg, #16130b, #0e0e0e);
+      border: 1px solid var(--gold);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .fe-subgallery-panel.open {
+      display: block;
+    }
+
+    .fe-subgallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .fe-subgallery-head h3 {
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .fe-subgallery-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .fe-subgallery-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .fe-subgallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .fe-subgallery-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+      background: #080808;
+    }
+
+    .fe-callout {
+      background: linear-gradient(145deg, #16130b, #0e0e0e);
+      border: 1px solid var(--gold);
+      padding: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .fe-callout-text {
+      max-width: 720px;
+    }
+
+    .fe-callout-text h3 {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .fe-callout-text p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Lookbook (Videos Only: 15-20 Slots) */
+    .lookbook-note {
+      background: var(--surface);
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+      background: #050505;
+      display: block;
+    }
+
+    .video-caption {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .video-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .video-caption p {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* Admissions / Manual Bank Transfer & Installments */
+    .apply-wrapper {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.35fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-details {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-row {
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contact-row span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .contact-row a,
+    .contact-row p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .contact-row a:hover {
+      color: var(--gold);
+    }
+
+    .payment-gate {
+      background: linear-gradient(145deg, #16130b, #0e0e0e);
+      border: 1px solid var(--gold);
+      padding: 2.75rem 2.25rem;
+    }
+
+    .exclusive-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #080808;
+      background: var(--gold);
+      padding: 0.3rem 0.75rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .payment-gate h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .payment-gate p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .plan-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tier-btn {
+      padding: 0.65rem 0.5rem;
+      border: 1px solid var(--border);
+      background: rgba(8, 8, 8, 0.75);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tier-btn.active,
+    .tier-btn:hover {
+      border-color: var(--gold);
+      color: #080808;
+      background: var(--gold);
+      font-weight: 600;
+    }
+
+    .installment-box {
+      display: none;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid var(--gold);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .installment-box.show {
+      display: block;
+    }
+
+    .installment-box-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .installment-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .installment-inputs input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      background: #080808;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .installment-inputs input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .countdown-display {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #080808;
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .countdown-display.active {
+      display: block;
+    }
+
+    .countdown-display.overdue {
+      border-color: var(--danger);
+      background: rgba(224, 82, 82, 0.12);
+    }
+
+    .countdown-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .countdown-display.overdue .countdown-label {
+      color: var(--danger);
+    }
+
+    .countdown-timer {
+      font-family: 'Inter', monospace;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .countdown-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .reset-timer-btn {
+      margin-top: 0.65rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .bank-box {
+      background: rgba(8, 8, 8, 0.85);
+      border: 1px solid var(--gold);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .bank-box-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .bank-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bank-value {
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .bank-value.acct-num {
+      font-family: 'Inter', monospace;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-left: 0.65rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #080808;
+    }
+
+    .gate-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding: 1.1rem 1.25rem;
+      background: rgba(8, 8, 8, 0.55);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gate-steps li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .gate-steps li span {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      flex-shrink: 0;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .gate-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.25rem;
+    }
+
+    .gate-note button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 6%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #050505;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials a {
+      color: var(--text);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .footer-socials a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 900px) {
+      .apply-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      section {
+        padding: 4.5rem 6%;
+      }
+      .logo-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo-link">
+      <span class="logo-text">FE <span>Models</span> Academy</span>
+    </a>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Programs</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#fe-models">FE Models</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#apply" class="btn btn-primary">Register Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-kicker">Enugu State, Nigeria</div>
+      <h1 class="hero-title">FE <span>Models</span> Academy</h1>
+      <p class="hero-motto">“A Home for Models”</p>
+      <p class="hero-location">Runway &bull; Photoshoot Prep &bull; Personal Branding &bull; Industry Orientation</p>
+      <div class="hero-actions">
+        <a href="#payment-details" class="btn btn-primary" onclick="selectProgramForPayment('The Model Blueprint', '3 Months Mastery', '₦90,000')">Enroll in The Model Blueprint</a>
+        <a href="https://wa.me/2348087854519" target="_blank" rel="noopener" class="btn btn-white">WhatsApp Enquiry</a>
+      </div>
+    </section>
+
+    <!-- About Us, Mission & Vision -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-label">About Us</span>
+        <h2>Developing the next generation of confident, industry-ready models.</h2>
+        <p>
+          FE Models Academy is focused on developing aspiring and emerging models by equipping them with industry-relevant skills, confidence, branding knowledge, and professional exposure. Our training includes runway coaching, photoshoot preparation, personal branding, and industry orientation.
+        </p>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <span class="section-label">Our Mission</span>
+          <h3>Empowering Every Step</h3>
+          <p>
+            Our mission is to train, educate, empower and inspire the next generation of female models by equipping them with professional skills, industry knowledge, hands-on experience and meaningful exposure while providing guidance, protection and support as they grow confidently into the spotlight.
+          </p>
+        </div>
+        <div class="mv-card">
+          <span class="section-label">Our Vision</span>
+          <h3>Leading With Excellence</h3>
+          <p>
+            Our vision is to become a leading modeling academy recognized for nurturing and raising the next generation of confident, skilled and industry-ready models.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs & Session Packages -->
+    <section id="services">
+      <div class="section-header">
+        <span class="section-label">Programs &amp; Session Packages</span>
+        <h2>Choose the training track and duration that fits your goals.</h2>
+        <p>
+          Select any package below to proceed straight to our official Sterling Bank payment details. For <strong>The Model Blueprint</strong>, you can also start immediately with our <strong>installment option</strong> and complete your balance within a 2-week grace period.
+        </p>
+      </div>
+
+      <!-- 1. The Model Blueprint -->
+      <div class="program-block featured">
+        <div class="program-top">
+          <div>
+            <span class="program-num">Program 01 &bull; Full Training &bull; Installment Option Available</span>
+            <h3>The Model Blueprint</h3>
+            <div class="program-tagline">Your complete foundation for entering the modeling industry.</div>
+            <p class="program-desc">
+              Designed for aspiring models starting from scratch, this comprehensive program covers runway technique, posing fundamentals, branding, industry exposure, and career readiness.
+            </p>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <div class="package-card">
+            <div>
+              <div class="package-duration">1 Month</div>
+              <h4>1 Month Development</h4>
+              <div class="package-price">₦30,000</div>
+              <div class="installment-pill">Or ₦20,000 upfront + ₦10,000 in 2 weeks</div>
+              <ul class="package-list">
+                <li>Beginner to intermediate pose training</li>
+                <li>Runway and movement coaching</li>
+                <li>Model branding &amp; image development</li>
+                <li>Industry knowledge &amp; model etiquette</li>
+                <li>Confidence and camera presence development</li>
+                <li>Social media growth &amp; content guidance</li>
+                <li>Access to modeling opportunities and castings</li>
+                <li>Networking exposure within the industry</li>
+                <li>Certificate of Participation</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('The Model Blueprint', '1 Month Development', '₦30,000')">Proceed to Payment</a>
+          </div>
+
+          <div class="package-card">
+            <div>
+              <div class="package-duration">2 Months</div>
+              <h4>2 Months Professional Growth</h4>
+              <div class="package-price">₦60,000</div>
+              <div class="installment-pill">Or ₦30,000 upfront + ₦30,000 in 2 weeks</div>
+              <ul class="package-list">
+                <li>Everything in the 1-Month Package,plus</li>
+                <li>Professional digital photoshoot</li>
+                <li>Portfolio development guidance</li>
+                <li>Branding and social media positioning</li>
+                <li>Editorial and commercial pose training</li>
+                <li>Confidence &amp; personality development</li>
+                <li>Access to selected fashion events and opportunities</li>
+                <li>Industry exposure and networking opportunities</li>
+                <li>Model etiquette and professionalism classes</li>
+                <li>Priority consideration for academy collaborations</li>
+                <li>Certificate of Completion</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('The Model Blueprint', '2 Months Professional Growth', '₦60,000')">Proceed to Payment</a>
+          </div>
+
+          <div class="package-card highlight">
+            <div>
+              <div class="package-duration">3 Months</div>
+              <h4>3 Months Mastery</h4>
+              <div class="package-price">₦90,000</div>
+              <div class="installment-pill">Or ₦60,000 upfront + ₦30,000 in 2 weeks</div>
+              <ul class="package-list">
+                <li>Everything in the 1-Month and 2-Months Package,plus</li>
+                <li>2 Professional photoshoots covered by the academy</li>
+                <li>Complete model branding and image development</li>
+                <li>Advanced runway and posing mastery</li>
+                <li>Editorial, commercial, and creative modeling training</li>
+                <li>Social media management and content direction guidance</li>
+                <li>Industry exposure and networking opportunities</li>
+                <li>Access to castings, collaborations, and fashion opportunities</li>
+                <li>Confidence, personality, and communication development</li>
+                <li>One-on-one mentorship and performance reviews</li>
+                <li>Certification upon successful completion</li>
+                <li>Priority consideration for ambassadorial and partnership opportunities</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-primary btn-sm" onclick="selectProgramForPayment('The Model Blueprint', '3 Months Mastery', '₦90,000')">Proceed to Payment</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Heels & Stride -->
+      <div class="program-block">
+        <div class="program-top">
+          <div>
+            <span class="program-num">Program 02 &bull; Catwalk &amp; Heels</span>
+            <h3>Heels &amp; Stride</h3>
+            <div class="program-tagline">Master the art of walking with poise, balance, and power.</div>
+            <p class="program-desc">
+              Focused exclusively on catwalk technique and heel mastery, teaching posture, rhythm, turns, pacing, and runway performance.
+            </p>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <div class="package-card">
+            <div>
+              <div class="package-duration">1-Month Package</div>
+              <h4>Foundation &amp; Confidence</h4>
+              <div class="package-price">₦20,000</div>
+              <ul class="package-list">
+                <li>Basic runway techniques</li>
+                <li>Heels walking training</li>
+                <li>Balance, posture &amp; body coordination</li>
+                <li>Signature runway turns</li>
+                <li>Walking with confidence and poise</li>
+                <li>Stage presence &amp; movement control</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('Heels & Stride', '1-Month Package (Foundation & Confidence)', '₦20,000')">Proceed to Payment</a>
+          </div>
+
+          <div class="package-card">
+            <div>
+              <div class="package-duration">2-Month Package</div>
+              <h4>Runway Mastery &amp; Performance</h4>
+              <div class="package-price">₦40,000</div>
+              <ul class="package-list">
+                <li>Everything in the 1-Month Package, plus:</li>
+                <li>Advanced runway walks &amp; pacing variations</li>
+                <li>Walking in diverse outfits (gowns, structured wear &amp; trains)</li>
+                <li>Choreography, group formations &amp; runway spacing</li>
+                <li>Facial projection &amp; commanding the end-of-runway pause</li>
+                <li>Mock runway shows &amp; live performance feedback</li>
+                <li>Audition, casting &amp; show-day preparation</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('Heels & Stride', '2-Month Package (Runway Mastery & Performance)', '₦40,000')">Proceed to Payment</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Own the Frame -->
+      <div class="program-block">
+        <div class="program-top">
+          <div>
+            <span class="program-num">Program 03 &bull; Camera Presence</span>
+            <h3>Own the Frame</h3>
+            <div class="program-tagline">Build unshakable confidence and presence in front of the camera.</div>
+            <p class="program-desc">
+              Designed to turn nerves into natural charisma with body angles, expressions, movement, and live shoot practice.
+            </p>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <div class="package-card">
+            <div>
+              <div class="package-duration">1-Month Package</div>
+              <h4>Foundation &amp; Confidence</h4>
+              <div class="package-price">₦20,000</div>
+              <ul class="package-list">
+                <li>Beginner posing techniques</li>
+                <li>Facial expression control</li>
+                <li>Camera confidence development</li>
+                <li>Angles &amp; body positioning</li>
+                <li>Mirror and movement exercises</li>
+                <li>Social media posing tips</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('Own the Frame', '1-Month Package (Foundation & Confidence)', '₦20,000')">Proceed to Payment</a>
+          </div>
+
+          <div class="package-card">
+            <div>
+              <div class="package-duration">2-Month Package</div>
+              <h4>Runway Mastery</h4>
+              <div class="package-price">₦40,000</div>
+              <ul class="package-list">
+                <li>Everything in the 1-Month Package, plus:</li>
+                <li>Advanced &amp; editorial posing techniques</li>
+                <li>Transitions, flow &amp; dynamic movement on camera</li>
+                <li>Working with different outfits, props &amp; settings</li>
+                <li>Directing energy &amp; storytelling through your eyes</li>
+                <li>Live photoshoot practice &amp; real-time feedback</li>
+              </ul>
+            </div>
+            <a href="#payment-details" class="btn btn-sm" onclick="selectProgramForPayment('Own the Frame', '2-Month Package (Runway Mastery)', '₦40,000')">Proceed to Payment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum -->
+    <section id="curriculum">
+      <div class="section-header">
+        <span class="section-label">Curriculum</span>
+        <h2>Four core pillars of training.</h2>
+      </div>
+      <div class="curriculum-grid">
+        <div class="curriculum-card">
+          <div class="module-num">Module 01</div>
+          <h3>Foundation &amp; Confidence</h3>
+          <ul class="gold-list">
+            <li>Building confidence &amp; posture</li>
+            <li>Basic runway walk techniques</li>
+          </ul>
+        </div>
+
+        <div class="curriculum-card">
+          <div class="module-num">Module 02</div>
+          <h3>Posing &amp; Angles</h3>
+          <ul class="gold-list">
+            <li>Understanding body angles</li>
+            <li>Camera confidence</li>
+            <li>Solo and group posing techniques</li>
+          </ul>
+        </div>
+
+        <div class="curriculum-card">
+          <div class="module-num">Module 03</div>
+          <h3>Personal Branding</h3>
+          <ul class="gold-list">
+            <li>Social media setup (Instagram &amp; TikTok)</li>
+            <li>Creating a model portfolio (digitals)</li>
+            <li>Styling, grooming &amp; model etiquette</li>
+          </ul>
+        </div>
+
+        <div class="curriculum-card">
+          <div class="module-num">Module 04</div>
+          <h3>Industry Exposure</h3>
+          <ul class="gold-list">
+            <li>Photoshoot practice</li>
+            <li>Runway training &amp; performance</li>
+            <li>Final showcase &amp; evaluation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You'll Gain & Bonus -->
+    <section id="benefits">
+      <div class="section-header">
+        <span class="section-label">Student Experience</span>
+        <h2>More than training—real readiness.</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-box">
+          <span class="section-label">Outcomes</span>
+          <h3>What You’ll Gain</h3>
+          <ul class="gold-list">
+            <li>Confidence in front of the camera</li>
+            <li>Professional posing skills</li>
+            <li>Strong personal brand</li>
+            <li>Industry-ready experience</li>
+          </ul>
+        </div>
+
+        <div class="benefit-box bonus">
+          <span class="section-label">Included Perks</span>
+          <h3>Bonus 🔥</h3>
+          <ul class="gold-list">
+            <li>Access to an exclusive photoshoot</li>
+            <li>Guidance on getting gigs</li>
+            <li>Certificate of completion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FE MODELS (5 Retained Top Graduates + Expandable Sub-Gallery) -->
+    <section id="fe-models">
+      <div class="section-header">
+        <span class="section-label">Retained Talent</span>
+        <h2>FE MODELS</h2>
+        <p>
+          Every model on this roster started right where you are—learning the basics, showing up consistently, and putting in the hours behind the scenes. Click any graduate’s image to open more photos of her under her profile.
+        </p>
+      </div>
+
+      <div class="fe-roster-grid" id="fe-roster-grid">
+        <!-- Populated by JS with 5 graduates (Kamsi, Doreen, and 3 additional slots) -->
+      </div>
+
+      <div class="fe-subgallery-panel" id="fe-subgallery-panel" aria-live="polite">
+        <div class="fe-subgallery-head">
+          <h3 id="fe-subgallery-title">Kamsi &mdash; More Photos</h3>
+          <button type="button" class="fe-subgallery-close" onclick="closeGraduateGallery()">Close Gallery</button>
+        </div>
+        <div class="fe-subgallery-grid" id="fe-subgallery-grid"></div>
+      </div>
+
+      <div class="fe-callout">
+        <div class="fe-callout-text">
+          <h3>Your Spot Is Waiting to Be Earned</h3>
+          <p>
+            If you’re a beginner doubting whether you belong, let this be your proof: you don’t need to arrive polished—you just need to commit. Put in the work during your sessions, take feedback seriously, and if you excel at the end of your training, you can become part of <strong>FE MODELS</strong>.
+          </p>
+        </div>
+        <a href="#payment-details" class="btn btn-primary" onclick="selectProgramForPayment('The Model Blueprint', '3 Months Mastery', '₦90,000')">Start Your Journey</a>
+      </div>
+    </section>
+
+    <!-- Lookbook (Videos Only: 18 Training Slots) -->
+    <section id="lookbook">
+      <div class="section-header">
+        <span class="section-label">Training Archive</span>
+        <h2>Lookbook: Training Videos.</h2>
+        <p>
+          Our lookbook is strictly a video archive of real training sessions inside FE Models Academy—capturing catwalk drills, posture corrections, heels walks, live camera coaching, and mock showcases.
+        </p>
+      </div>
+
+      <div class="lookbook-note">
+        <strong>Folder Tip:</strong> Drop your 15–20 training clips inside <code>media/</code> using the filenames below (e.g., <code>training-video-01.mp4</code> to <code>training-video-18.mp4</code>).
+      </div>
+
+      <div class="video-grid" id="lookbook-video-grid">
+        <!-- Populated by JS with 18 video slots -->
+      </div>
+    </section>
+
+    <!-- Apply / Registration (Manual Bank Transfer & Installments) -->
+    <section id="apply">
+      <div class="apply-wrapper">
+        <div>
+          <span class="section-label">Admissions &amp; Enquiries</span>
+          <h2 class="serif" style="font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 1rem;">Ready to come home?</h2>
+          <p style="color: var(--muted);">
+            Transfer your package fee (or your upfront installment deposit for <strong>The Model Blueprint</strong>) to our official Sterling Bank account and send your receipt on WhatsApp. Once confirmed, we will reply with your onboarding schedule and private registration form link.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span>Location</span>
+              <p>Enugu State, Nigeria</p>
+            </div>
+            <div class="contact-row">
+              <span>Email</span>
+              <a href="mailto:femodelsacademy@gmail.com">femodelsacademy@gmail.com</a>
+            </div>
+            <div class="contact-row">
+              <span>WhatsApp Enquiries</span>
+              <a href="https://wa.me/2348087854519" target="_blank" rel="noopener">08087854519 (Chat on WhatsApp)</a>
+            </div>
+            <div class="contact-row">
+              <span>Phone Calls</span>
+              <a href="tel:+2348147149872">08147149872</a>
+            </div>
+            <div class="contact-row">
+              <span>Instagram</span>
+              <a href="https://instagram.com/fe_models.academy" target="_blank" rel="noopener">@fe_models.academy</a>
+            </div>
+            <div class="contact-row">
+              <span>TikTok</span>
+              <a href="https://www.tiktok.com/@fe.models.academy0" target="_blank" rel="noopener">@fe.models.academy0</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Details Panel -->
+        <div id="payment-details">
+          <div id="payment-gate" class="payment-gate">
+            <span class="exclusive-badge" id="gate-badge">The Model Blueprint &bull; Private Registration Form</span>
+            <h3>Complete Payment</h3>
+            <p id="gate-description">
+              Choose full payment or an installment deposit with a 2-week grace period to clear your balance.
+            </p>
+
+            <div class="tier-selector" id="blueprint-tier-selector" role="group" aria-label="Select Model Blueprint Package">
+              <button type="button" class="tier-btn" data-tier="1 Month Development" data-fee="₦30,000" onclick="selectProgramForPayment('The Model Blueprint', '1 Month Development', '₦30,000', false)">1 Month &bull; ₦30k</button>
+              <button type="button" class="tier-btn" data-tier="2 Months Professional Growth" data-fee="₦60,000" onclick="selectProgramForPayment('The Model Blueprint', '2 Months Professional Growth', '₦60,000', false)">2 Months &bull; ₦60k</button>
+              <button type="button" class="tier-btn active" data-tier="3 Months Mastery" data-fee="₦90,000" onclick="selectProgramForPayment('The Model Blueprint', '3 Months Mastery', '₦90,000', false)">3 Months &bull; ₦90k</button>
+            </div>
+
+            <div class="plan-toggle" id="plan-toggle" role="group" aria-label="Select Payment Mode">
+              <button type="button" class="tier-btn active" id="mode-full-btn" onclick="setPaymentMode('full')">Pay in Full</button>
+              <button type="button" class="tier-btn" id="mode-inst-btn" onclick="setPaymentMode('installment')">Installment (2-Week Grace)</button>
+            </div>
+
+            <div class="installment-box" id="installment-box">
+              <div class="installment-box-title">2-Week Balance Countdown Tracker</div>
+              <div class="installment-inputs">
+                <input type="text" id="inst-name" placeholder="Your Full Name" />
+                <input type="email" id="inst-email" placeholder="Your Email (for reminders)" />
+              </div>
+              <button type="button" class="btn btn-sm" onclick="startInstallmentCountdown()">Start 14-Day Payment Countdown</button>
+
+              <div class="countdown-display" id="countdown-display">
+                <div class="countdown-label" id="countdown-label">Balance Due In</div>
+                <div class="countdown-timer" id="countdown-timer">14d 00h 00m 00s</div>
+                <div class="countdown-meta" id="countdown-meta"></div>
+                <button type="button" class="reset-timer-btn" onclick="resetInstallmentCountdown()">Clear / Restart Timer</button>
+              </div>
+            </div>
+
+            <div class="bank-box">
+              <div class="bank-box-title">Official Payment Account</div>
+              <div class="bank-row">
+                <span class="bank-label">Selected Package</span>
+                <span class="bank-value" id="selected-tier-label">The Model Blueprint &mdash; 3 Months Mastery (₦90,000)</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Amount Due Now</span>
+                <span class="bank-value" id="amount-due-now" style="color: var(--gold); font-weight: 600;">₦90,000</span>
+              </div>
+              <div class="bank-row" id="balance-row" style="display: none;">
+                <span class="bank-label">Balance Due (in 2 Weeks)</span>
+                <span class="bank-value" id="balance-due-later">₦30,000</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Bank Name</span>
+                <span class="bank-value">Sterling Bank</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Account Name</span>
+                <span class="bank-value">FE-MODELS ACADEMY</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Account Number</span>
+                <div>
+                  <span class="bank-value acct-num" id="acct-number">9712482295</span>
+                  <button type="button" class="copy-btn" id="copy-btn" onclick="copyAccountNumber()">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <ul class="gate-steps">
+              <li>
+                <span>01</span>
+                Make your transfer to the Sterling Bank account above and save your payment receipt.
+              </li>
+              <li>
+                <span>02</span>
+                Click the button below to send your proof of payment on WhatsApp.
+              </li>
+              <li id="step-03-copy">
+                <span>03</span>
+                Once your transfer is confirmed, our team will send you the private registration form link on WhatsApp.
+              </li>
+            </ul>
+
+            <div class="gate-actions">
+              <a id="whatsapp-proof-link" href="https://wa.me/2348087854519?text=Hello%20FE%20Models%20Academy%2C%20I%20have%20made%20full%20payment%20for%20The%20Model%20Blueprint%20-%203%20Months%20Mastery%20(%E2%82%A690%2C000).%20Here%20is%20my%20proof%20of%20payment." target="_blank" rel="noopener" class="btn btn-primary">Send Proof of Payment on WhatsApp</a>
+              <p class="gate-note" id="non-blueprint-note" style="display: none;">
+                Looking for our full foundation track with installment option?
+                <button type="button" onclick="selectProgramForPayment('The Model Blueprint', '3 Months Mastery', '₦90,000', false)">Switch to The Model Blueprint</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong style="color: var(--text); letter-spacing: 0.12em;">FE MODELS ACADEMY</strong> &mdash;
+      <span class="serif" style="font-style: italic; font-size: 1rem; color: var(--gold);">A Home for Models</span><br />
+      &copy; 2026 FE Models Academy. Enugu State, Nigeria.
+    </div>
+    <div class="footer-socials">
+      <a href="https://instagram.com/fe_models.academy" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@fe.models.academy0" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://wa.me/2348087854519" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:femodelsacademy@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+   /* 1. FE MODELS: 5 Retained Graduates + Sub-Galleries */
+    const FE_MODELS = [
+      {
+        id: 'kamsi',
+        name: 'Kamsi',
+        role: 'Retained Graduate &bull; Commercial',
+        bio: 'Click to view more photos of Kamsi.',
+        cover: 'media/kamsi1.jpg.jpeg',
+        photos: [
+          'media/kamsi2.jpg.jpeg',
+          'media/kamsi3.jpg.jpeg',
+          'media/kamsi4.jpg.jpeg',
+          'media/kamsi5.jpg.jpeg'
+        ]
+      },
+      {
+        id: 'doreen',
+        name: 'Doreen',
+        role: 'Retained Graduate &bull; Runway',
+        bio: 'Click to view more photos of Doreen.',
+        cover: 'media/doreen1.jpg.jpeg',
+        photos: [
+          'media/doreen2.jpg.jpeg',
+          'media/doreen3.jpg.jpeg',
+          'media/doreen4.jpg.jpeg',
+          'media/doreen5.jpg.jpeg'
+        ]
+      },
+      {
+        id: 'grad-3',
+        name: 'Graduate 03',
+        role: 'Retained Graduate &bull; Commercial',
+        bio: 'Replace name & click to view gallery.',
+        cover: 'media/grad3-1.jpg',
+        photos: [
+          'media/grad3-1.jpg',
+          'media/grad3-2.jpg',
+          'media/grad3-3.jpg'
+        ]
+      },
+      {
+        id: 'grad-4',
+        name: 'Graduate 04',
+        role: 'Retained Graduate &bull; High Fashion',
+        bio: 'Replace name & click to view gallery.',
+        cover: 'media/grad4-1.jpg',
+        photos: [
+          'media/grad4-1.jpg',
+          'media/grad4-2.jpg',
+          'media/grad4-3.jpg'
+        ]
+      },
+      {
+        id: 'grad-5',
+        name: 'Graduate 05',
+        role: 'Retained Graduate &bull; Lifestyle',
+        bio: 'Replace name & click to view gallery.',
+        cover: 'media/grad5-1.jpg',
+        photos: [
+          'media/grad5-1.jpg',
+          'media/grad5-2.jpg',
+          'media/grad5-3.jpg'
+        ]
+      }
+    ];
+
+    let activeGraduateId = null;
+
+    function renderGraduateRoster() {
+      const grid = document.getElementById('fe-roster-grid');
+      grid.innerHTML = FE_MODELS.map((model) => {
+        const isOpen = activeGraduateId === model.id;
+        return `
+          <div class="fe-model-card ${isOpen ? 'is-open' : ''}" id="card-${model.id}">
+            <button type="button" class="fe-model-trigger" onclick="toggleGraduateGallery('${model.id}')">
+              <div class="fe-model-photo">
+                <img src="${model.cover}" alt="${model.name} main portrait" />
+              </div>
+              <div class="fe-model-info">
+                <span class="fe-model-tag">${model.role}</span>
+                <h3>${model.name}</h3>
+                <p>${model.bio}</p>
+                <span class="fe-expand-btn">${isOpen ? 'Hide Gallery' : 'View More Photos (' + model.photos.length + ')'}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleGraduateGallery(id) {
+      const panel = document.getElementById('fe-subgallery-panel');
+      if (activeGraduateId === id) {
+        closeGraduateGallery();
+        return;
+      }
+
+      const model = FE_MODELS.find((m) => m.id === id);
+      if (!model) return;
+
+      activeGraduateId = id;
+      renderGraduateRoster();
+
+      document.getElementById('fe-subgallery-title').textContent = `${model.name} — Portfolio Gallery`;
+      document.getElementById('fe-subgallery-grid').innerHTML = model.photos
+        .map((src, idx) => `<img src="${src}" alt="${model.name} photo ${idx + 1}" />`)
+        .join('');
+
+      panel.classList.add('open');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeGraduateGallery() {
+      activeGraduateId = null;
+      document.getElementById('fe-subgallery-panel').classList.remove('open');
+      renderGraduateRoster();
+    }
+
+  /* 2. Lookbook: 16 Video Slots (No Images) */
+    const LOOKBOOK_VIDEOS = [
+      { label: 'Training Clip 01', src: 'media/catwalk1.mp4', caption: 'Session 01 — Catwalk drill' },
+      { label: 'Training Clip 02', src: 'media/catwalk2.mp4', caption: 'Session 02 — Catwalk drill' },
+      { label: 'Training Clip 03', src: 'media/catwalk3.mp4', caption: 'Session 03 — Catwalk drill' },
+      { label: 'Training Clip 04', src: 'media/catwalk4.mp4', caption: 'Session 04 — Catwalk drill' },
+      { label: 'Training Clip 05', src: 'media/interview3.mp4', caption: 'Session 05 — Interview prep' },
+      { label: 'Training Clip 06', src: 'media/exercise1.mp4', caption: 'Session 06 — Conditioning & posture' },
+      { label: 'Training Clip 07', src: 'media/pose1.mp4', caption: 'Session 07 — Posing & camera drill' },
+      { label: 'Training Clip 08', src: 'media/pose2.mp4', caption: 'Session 08 — Posing & camera drill' },
+      { label: 'Training Clip 09', src: 'media/studio1.mp4', caption: 'Session 09 — Studio coaching' },
+      { label: 'Training Clip 10', src: 'media/testshoot1.mp4', caption: 'Session 10 — Test shoot session' },
+      { label: 'Training Clip 11', src: 'media/bts1.mp4', caption: 'Session 11 — Behind the scenes' },
+      { label: 'Training Clip 12', src: 'media/bts2.mp4', caption: 'Session 12 — Behind the scenes' },
+      { label: 'Training Clip 13', src: 'media/graduate1.mp4', caption: 'Session 13 — Graduate showcase' },
+      { label: 'Training Clip 14', src: 'media/graduate2.mp4', caption: 'Session 14 — Graduate showcase' },
+      { label: 'Training Clip 15', src: 'media/interview1.mp4', caption: 'Session 15 — Interview prep' },
+      { label: 'Training Clip 16', src: 'media/interview2.mp4', caption: 'Session 16 — Interview prep' }
+    ];
+
+    function renderLookbookVideos() {
+      const grid = document.getElementById('lookbook-video-grid');
+      grid.innerHTML = LOOKBOOK_VIDEOS.map((item) => `
+        <div class="video-card">
+          <video controls preload="metadata">
+            <source src="${item.src}" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-caption">
+            <span class="video-badge">${item.label}</span>
+            <p>${item.caption}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* 3. Installment Plans & 14-Day Countdown */
+    const INSTALLMENT_PLANS = {
+      '1 Month Development': { total: '₦30,000', upfront: '₦20,000', balance: '₦10,000' },
+      '2 Months Professional Growth': { total: '₦60,000', upfront: '₦30,000', balance: '₦30,000' },
+      '3 Months Mastery': { total: '₦90,000', upfront: '₦60,000', balance: '₦30,000' }
+    };
+
+    const STORAGE_KEY = 'fe_models_installment_plan';
+    let currentProgram = 'The Model Blueprint';
+    let currentTier = '3 Months Mastery';
+    let currentFee = '₦90,000';
+    let paymentMode = 'full';
+    let countdownInterval = null;
+
+    function updatePaymentSummary() {
+      const isBlueprint = currentProgram === 'The Model Blueprint';
+      const isInst = isBlueprint && paymentMode === 'installment';
+      const plan = INSTALLMENT_PLANS[currentTier];
+
+      document.getElementById('plan-toggle').style.display = isBlueprint ? 'grid' : 'none';
+      document.getElementById('installment-box').classList.toggle('show', isInst);
+      document.getElementById('balance-row').style.display = isInst ? 'flex' : 'none';
+
+      document.getElementById('mode-full-btn').classList.toggle('active', paymentMode === 'full');
+      document.getElementById('mode-inst-btn').classList.toggle('active', paymentMode === 'installment');
+
+      if (isInst && plan) {
+        document.getElementById('amount-due-now').textContent = `${plan.upfront} (Upfront Deposit)`;
+        document.getElementById('balance-due-later').textContent = plan.balance;
+      } else {
+        document.getElementById('amount-due-now').textContent = currentFee;
+      }
+
+      const emailVal = (document.getElementById('inst-email').value || '').trim();
+      let message = '';
+      if (isInst && plan) {
+        message = `Hello FE Models Academy, I have made an upfront installment payment of ${plan.upfront} for ${currentProgram} - ${currentTier} (${plan.total}). My remaining balance of ${plan.balance} is due within 2 weeks.${emailVal ? ' My email is ' + emailVal + '.' : ''} Here is my proof of payment.`;
+      } else {
+        message = `Hello FE Models Academy, I have made full payment for ${currentProgram} - ${currentTier} (${currentFee}). Here is my proof of payment.`;
+      }
+      document.getElementById('whatsapp-proof-link').href = `https://wa.me/2348087854519?text=${encodeURIComponent(message)}`;
+    }
+
+    function setPaymentMode(mode) {
+      paymentMode = mode;
+      updatePaymentSummary();
+    }
+
+    function selectProgramForPayment(program, tier, fee, shouldScroll) {
+      currentProgram = program;
+      currentTier = tier;
+      currentFee = fee;
+
+      const isBlueprint = program === 'The Model Blueprint';
+      if (!isBlueprint) paymentMode = 'full';
+
+      document.getElementById('gate-badge').textContent = isBlueprint
+        ? 'The Model Blueprint \u2022 Private Registration Form'
+        : `${program} \u2022 Direct Bank Payment`;
+
+      document.getElementById('blueprint-tier-selector').style.display = isBlueprint ? 'grid' : 'none';
+      document.getElementById('non-blueprint-note').style.display = isBlueprint ? 'none' : 'block';
+
+      document.getElementById('step-03-copy').innerHTML = isBlueprint
+        ? '<span>03</span> Once your transfer is confirmed, our team will send you the private registration form link on WhatsApp.'
+        : '<span>03</span> Once your transfer is confirmed, our team will share your training schedule and onboarding details on WhatsApp.';
+
+      document.getElementById('selected-tier-label').textContent = `${program} — ${tier} (${fee})`;
+
+      document.querySelectorAll('#blueprint-tier-selector .tier-btn').forEach((btn) => {
+        btn.classList.toggle('active', isBlueprint && btn.dataset.tier === tier);
+      });
+
+      updatePaymentSummary();
+
+      if (shouldScroll !== false) {
+        const target = document.getElementById('payment-details');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function copyAccountNumber() {
+      const acct = document.getElementById('acct-number').textContent.trim();
+      navigator.clipboard.writeText(acct).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 2000);
+      });
+    }
+
+    function renderCountdown() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const display = document.getElementById('countdown-display');
+      if (!saved) {
+        display.classList.remove('active', 'overdue');
+        if (countdownInterval) clearInterval(countdownInterval);
+        return;
+      }
+
+      const data = JSON.parse(saved);
+      const remaining = data.deadline - Date.now();
+      display.classList.add('active');
+
+      const labelEl = document.getElementById('countdown-label');
+      const timerEl = document.getElementById('countdown-timer');
+      const metaEl = document.getElementById('countdown-meta');
+
+      if (remaining <= 0) {
+        display.classList.add('overdue');
+        labelEl.textContent = 'Warning: Payment Deadline Reached';
+        timerEl.textContent = '00d 00h 00m 00s';
+        metaEl.textContent = `${data.name || 'Student'} (${data.email}), your 2-week balance of ${data.balance} for ${data.tier} is now overdue. Please complete payment immediately to avoid training suspension.`;
+        if (countdownInterval) clearInterval(countdownInterval);
+        return;
+      }
+
+      display.classList.remove('overdue');
+      const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((remaining / (1000 * 60)) % 60);
+      const secs = Math.floor((remaining / 1000) % 60);
+
+      labelEl.textContent = 'Balance Due In (2-Week Grace Period)';
+      timerEl.textContent = `${String(days).padStart(2, '0')}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+      metaEl.textContent = `Balance of ${data.balance} for ${data.tier} (${data.email}) due by ${new Date(data.deadline).toLocaleDateString()}.`;
+    }
+
+    function startInstallmentCountdown() {
+      const name = document.getElementById('inst-name').value.trim();
+      const email = document.getElementById('inst-email').value.trim();
+      if (!email) {
+        alert('Please enter your email address to start the 14-day balance countdown.');
+        return;
+      }
+
+      const plan = INSTALLMENT_PLANS[currentTier];
+      const deadline = Date.now() + (14 * 24 * 60 * 60 * 1000);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        name,
+        email,
+        tier: currentTier,
+        balance: plan ? plan.balance : '',
+        deadline
+      }));
+
+      updatePaymentSummary();
+      renderCountdown();
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(renderCountdown, 1000);
+    }
+
+    function resetInstallmentCountdown() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderCountdown();
+    }
+
+    document.getElementById('inst-email').addEventListener('input', updatePaymentSummary);
+
+    renderGraduateRoster();
+    renderLookbookVideos();
+
+    if (localStorage.getItem(STORAGE_KEY)) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      document.getElementById('inst-name').value = saved.name || '';
+      document.getElementById('inst-email').value = saved.email || '';
+      renderCountdown();
+      countdownInterval = setInterval(renderCountdown, 1000);
+    }
+  </script>
+
+</body>
+</html>
